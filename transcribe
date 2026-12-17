@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export HF_HUB_OFFLINE=1
+exec "${SAME_PYTHON:-$here/.venv/bin/python}" -B "$here/wxwhisper.py"

@@ -1,0 +1,380 @@
+[
+ [
+  "KEC94",
+  "THURSDAY NIGHT Clear Lows 36 to 42 Northeast wind around 5 mph FRIDAY Sunny Highs 68 to 71 Northeast wind around 5 mph in the morning becoming light in the afternoon FRIDAY NIGHT Clear Lows 39 to 45 Light wind in the evening becoming northeast around 5 mph after midnight SATURDAY Sunny Highs 69 to 75 SATURDAY NIGHT Clear Lows 41 to 49 SUNDAY Sunny Highs 71 to 77 SUNDAY NIGHT Clear Lows 41 to 49 MONDAY Sunny Highs 66 to 74 MONDAY NIGHT Mostly clear A 10 percent chance of showers in the evening Lows 35 to 45 TUESDAY Mostly sunny and cooler Highs 56 to 63 TUESDAY NIGHT Mostly clear and colder Lows 29 to 37 WEDNESDAY Sunny Highs 52 to 59",
+  "Thursday night clear. Lows 36 to 42. Northeast wind around 5 miles per hour. Friday sunny. Highs 68 to 71. Northeast wind around 5 miles per hour in the morning becoming light in the afternoon. Friday night clear. Lows 39 to 45 light wind in the evening becoming northeast around five miles per hour after midnight. Saturday Sunny Highs 69 to 75 Saturday night clear. Lows 41 to 49 Sunday sunny. Highs 71 to 77. Sunday night clear. Lows 41 to 49. Monday sunny. Highs 66 to 74. Monday night mostly clear. A 10% chance of showers in the evening. Lows 35 to 45. Tuesday Mostly sunny and cooler. Highs 56 to 63. Tuesday night, mostly clear and colder. Lows 29 to 37. Wednesday, sunny. Highs 52 to 59.",
+  0,
+  123
+ ],
+ [
+  "WXK85",
+  "Tonight Partly cloudy until midnight, then clearing Lows in the lower 30s Northwest winds 15 to 20 mph Gusts up to 35 mph until midnight THURSDAY Sunny Highs in the lower 50s Northwest winds 5 to 10 mph, becoming west in the afternoon THURSDAY NIGHT Clear Lows in the lower 30s South winds 5 to 10 mph FRIDAY Sunny Highs in the upper 40s South winds 5 to 10 mph, becoming northwest in the afternoon FRIDAY NIGHT Mostly clear Cold with lows around 30 Northwest winds around 5 mph, becoming southwest around 5 mph after midnight SATURDAY Sunny Highs in the mid 50s SATURDAY NIGHT Clear Lows in the upper 30s SUNDAY Sunny Highs around 60 SUNDAY NIGHT Clear Lows in the mid 40s MONDAY Sunny, breezy with highs in the mid 60s MONDAY NIGHT Mostly clear Lows in the lower 50s",
+  "Tonight, partly cloudy until midnight, then clearing. Lows in the lower 30s. Northwest winds 15 to 20 mph. Gusts up to 35 mph until midnight. Thursday, sunny. Highs in the lower 50s. Northwest winds 5 to 10 mph, becoming west in the afternoon. Thursday night, clear. Lows in the lower 30s. South winds 5 to 10 miles an hour. Friday, sunny. Pies in the upper 40s. South winds 5 to 10 miles an hour, becoming northwest in the afternoon. Friday night, mostly clear. Cold with lows around 30. Northwest winds around 5 mph, becoming southwest around 5 mph after midnight. Saturday, sunny. Highs in the mid-50s. Saturday night, clear. Lows in the upper 30s. Sunday, sunny. Highs around 60. Sunday night, clear. Lows in the mid-40s. Monday, sunny. Breezy with highs in the mid 60s. Monday night, mostly clear. Lows in the lower 50s.",
+  1,
+  142
+ ],
+ [
+  "KWO39",
+  "Snow and a brief period of freezing rain may lead to slick travel late tonight and Thursday morning Precipitation will develop late tonight and may initially fall as a period of freezing rain before changing over to wet snow through early Thursday morning This combination is expected to result in areas of slick travel conditions, especially on untreated or elevated surfaces like bridge decks and overpasses Motorists should use caution and allow for extra travel time if traveling Thursday morning",
+  "Snow and a brief period of freezing rain may lead to slick travel late tonight and Thursday morning. Precipitation will develop late tonight and may initially fall as a period of freezing rain before changing over to wet snow through early Thursday morning. This combination is expected to result in areas of slick travel conditions, especially on untreated or elevated surfaces like bridge decks and overpasses. Motorists should use caution and allow for extra travel time if traveling Thursday morning.",
+  0,
+  80
+ ],
+ [
+  "KWO39",
+  "Snow will lead to some slippery travel conditions for the Thursday morning commute A period of snow will develop across the region very late tonight and into Thursday morning Slippery travel conditions and reduced visibilities will likely impact parts of the Thursday morning commute Motorists should use caution and allow for extra travel time if traveling Thursday morning",
+  "Snow will lead to some slippery travel conditions for the Thursday morning commute. A period of snow will develop across the region very late tonight and into Thursday morning. Slippery travel conditions and reduced visibilities will likely impact parts of the Thursday morning commute. Motorists should use caution and allow for extra travel time if traveling Thursday morning.",
+  0,
+  58
+ ],
+ [
+  "clean",
+  "The flash flood warning for central Hamilton County has been cancelled.",
+  "The Flash Flood Warning for Central Hamilton County as uncancelled.",
+  3,
+  11
+ ],
+ [
+  "clean",
+  "The flash flood warning for central Hamilton County remains in effect until eight thirty this evening.",
+  "The Flash FUD warning for Central Hamilton County remains in effect until 830 this evening.",
+  1,
+  15
+ ],
+ [
+  "clean",
+  "The tornado warning for eastern Jackson County has been cancelled.",
+  "The tornado warning for Istan Jackson County has been consoled.",
+  2,
+  10
+ ],
+ [
+  "clean",
+  "The tornado warning for eastern Jackson County remains in effect until eight thirty this evening.",
+  "The tornado warning for Easton-Jackson County remains in effect until 8.30 this evening.",
+  2,
+  14
+ ],
+ [
+  "clean",
+  "The severe thunderstorm warning for Portage County has been cancelled.",
+  "The severe thunderstorm warning for Portage County has been cancelled.",
+  0,
+  10
+ ],
+ [
+  "clean",
+  "The severe thunderstorm warning for Portage County remains in effect until eight thirty this evening.",
+  "The severe thunderstorm warning for Portage County remains in effect until 8.30 this evening.",
+  1,
+  14
+ ],
+ [
+  "clean",
+  "The winter weather advisory for southern Cook County has been cancelled.",
+  "The Winter Weather Advisory for Southern Cook County has been consoled.",
+  1,
+  11
+ ],
+ [
+  "clean",
+  "The winter weather advisory for southern Cook County remains in effect until eight thirty this evening.",
+  "The winter weather advisory for southern Cook County remains in effect until 8.30 this evening.",
+  1,
+  15
+ ],
+ [
+  "clean",
+  "The tornado watch for the Nashville area has been cancelled.",
+  "The tornado watch for the Nashville area has been cancelled.",
+  0,
+  10
+ ],
+ [
+  "clean",
+  "The tornado watch for the Nashville area remains in effect until eight thirty this evening.",
+  "The tornado watch for the Nashville area remains in effect until 8.30 this evening.",
+  1,
+  14
+ ],
+ [
+  "clean",
+  "The blizzard warning for the northern mountains has been cancelled.",
+  "The Blizzard Warning for the Northern Mountains has been cancelled.",
+  0,
+  10
+ ],
+ [
+  "clean",
+  "The blizzard warning for the northern mountains remains in effect until eight thirty this evening.",
+  "The Blizzard warning for the Northern Mountains remains in effect until 8.30 this evening.",
+  1,
+  14
+ ],
+ [
+  "clean",
+  "The high wind warning for the lower valley has been cancelled.",
+  "The High Wind Warning for the Lower Valley has been cancelled.",
+  0,
+  11
+ ],
+ [
+  "clean",
+  "The high wind warning for the lower valley remains in effect until eight thirty this evening.",
+  "The high wind warning for the Lower Valley remains in effect until 8.30 this evening.",
+  1,
+  15
+ ],
+ [
+  "clean",
+  "The winter storm warning for eastern Washington has been cancelled.",
+  "The Winter Storm Warning for Easton, Washington has been counseled.",
+  2,
+  10
+ ],
+ [
+  "clean",
+  "The winter storm warning for eastern Washington remains in effect until eight thirty this evening.",
+  "The winter storm warning for eastern washing remains in effect until 8.30 this evening.",
+  2,
+  14
+ ],
+ [
+  "clean",
+  "The temperature at the airport was forty three degrees at noon.",
+  "The temperature at the airport was 43 degrees at noon.",
+  0,
+  10
+ ],
+ [
+  "clean",
+  "Northwest winds fifteen to twenty miles per hour with gusts as high as thirty five.",
+  "Northwest winds of 15 to 20 mph with gusts as high as 35.",
+  1,
+  12
+ ],
+ [
+  "clean",
+  "Overnight lows will range from thirty two to thirty seven.",
+  "Overnight LOOs will range from 32 to 37.",
+  1,
+  8
+ ],
+ [
+  "clean",
+  "A fifty percent chance of showers after midnight.",
+  "A 50% chance of showers after midnight.",
+  0,
+  7
+ ],
+ [
+  "clean",
+  "The storm was moving southeast at forty five miles per hour.",
+  "The storm was moving southeast at 45 miles per hour.",
+  0,
+  8
+ ],
+ [
+  "clean",
+  "The warning will expire at nine fifteen central standard time.",
+  "The warning will expire at 9.15 Central, Standard Time.",
+  1,
+  9
+ ],
+ [
+  "clean",
+  "No warnings are in effect for the listening area.",
+  "No warnings are in effect for the listening area.",
+  0,
+  9
+ ],
+ [
+  "clean",
+  "Thursday morning will be partly sunny with highs near seventy five.",
+  "Thursday morning will be partly sunny with highs near 75.",
+  0,
+  10
+ ],
+ [
+  "degraded",
+  "The flash flood warning for central Hamilton County has been cancelled.",
+  "The Flash Flood Warning for Central Hamilton County has been cancelled.",
+  0,
+  11
+ ],
+ [
+  "degraded",
+  "The flash flood warning for central Hamilton County remains in effect until eight thirty this evening.",
+  "The flash flood warning for Central Hamilton County remains in effect until 8.30 this evening.",
+  1,
+  15
+ ],
+ [
+  "degraded",
+  "The tornado warning for eastern Jackson County has been cancelled.",
+  "The tornado warning for Istin-Jackson County has been consoled.",
+  2,
+  10
+ ],
+ [
+  "degraded",
+  "The tornado warning for eastern Jackson County remains in effect until eight thirty this evening.",
+  "The tornado warning for East and Jackson County remains in effect until 830 this evening.",
+  2,
+  14
+ ],
+ [
+  "degraded",
+  "The severe thunderstorm warning for Portage County has been cancelled.",
+  "The severe thunderstorm warning for Portage County has been cancelled.",
+  0,
+  10
+ ],
+ [
+  "degraded",
+  "The severe thunderstorm warning for Portage County remains in effect until eight thirty this evening.",
+  "The severe thunderstorm warning for Portage County remains in effect until 8.30 this evening.",
+  1,
+  14
+ ],
+ [
+  "degraded",
+  "The winter weather advisory for southern Cook County has been cancelled.",
+  "The winter weather advisory for Southern Cook County has been canceled.",
+  0,
+  11
+ ],
+ [
+  "degraded",
+  "The winter weather advisory for southern Cook County remains in effect until eight thirty this evening.",
+  "The winter weather advisory for southern Cook County remains in effect until 830 this evening.",
+  0,
+  15
+ ],
+ [
+  "degraded",
+  "The tornado watch for the Nashville area has been cancelled.",
+  "The tornado watch for the Nashville area has been cancelled.",
+  0,
+  10
+ ],
+ [
+  "degraded",
+  "The tornado watch for the Nashville area remains in effect until eight thirty this evening.",
+  "The tornado watch for the Nashville area remains in effect until 8.30 this evening.",
+  1,
+  14
+ ],
+ [
+  "degraded",
+  "The blizzard warning for the northern mountains has been cancelled.",
+  "The Blizzard warning for the Northern Mountains has been cancelled.",
+  0,
+  10
+ ],
+ [
+  "degraded",
+  "The blizzard warning for the northern mountains remains in effect until eight thirty this evening.",
+  "The Blizzard warning from the Northern Mountains remains in effect until 8.30 this evening.",
+  2,
+  14
+ ],
+ [
+  "degraded",
+  "The high wind warning for the lower valley has been cancelled.",
+  "The high wind warning for the lower valley has been cancelled.",
+  0,
+  11
+ ],
+ [
+  "degraded",
+  "The high wind warning for the lower valley remains in effect until eight thirty this evening.",
+  "The high wind warning for the lower valley remains in effect until 8.30 this evening.",
+  1,
+  15
+ ],
+ [
+  "degraded",
+  "The winter storm warning for eastern Washington has been cancelled.",
+  "The Winter Storm Warning for Eastern Washington has been cancelled.",
+  0,
+  10
+ ],
+ [
+  "degraded",
+  "The winter storm warning for eastern Washington remains in effect until eight thirty this evening.",
+  "The winter storm warning for eastern Washington remains in effect until 8.30 this evening.",
+  1,
+  14
+ ],
+ [
+  "degraded",
+  "The temperature at the airport was forty three degrees at noon.",
+  "The temperature at the airport was 43 degrees at noon.",
+  0,
+  10
+ ],
+ [
+  "degraded",
+  "Northwest winds fifteen to twenty miles per hour with gusts as high as thirty five.",
+  "Northwest winds of 15 to 20 miles per hour with gusts as high as 35.",
+  1,
+  12
+ ],
+ [
+  "degraded",
+  "Overnight lows will range from thirty two to thirty seven.",
+  "Overnight lows will range from 32 to 37.",
+  0,
+  8
+ ],
+ [
+  "degraded",
+  "A fifty percent chance of showers after midnight.",
+  "A 50% chance of showers after midnight.",
+  0,
+  7
+ ],
+ [
+  "degraded",
+  "The storm was moving southeast at forty five miles per hour.",
+  "The storm was moving southeast at 45 miles per hour.",
+  0,
+  8
+ ],
+ [
+  "degraded",
+  "The warning will expire at nine fifteen central standard time.",
+  "The warning will expire at 9.15 Central, Standard Time.",
+  1,
+  9
+ ],
+ [
+  "degraded",
+  "No warnings are in effect for the listening area.",
+  "No warnings are in effect for the listening area.",
+  0,
+  9
+ ],
+ [
+  "degraded",
+  "Thursday morning will be partly sunny with highs near seventy five.",
+  "Thursday morning will be partly sunny with highs near 75.",
+  0,
+  10
+ ],
+ [
+  "WZ2523",
+  "A Band of Rain and Snow Mix Thursday Morning A system will move through Thursday morning bringing a band of rain and snow mix. Within heavier showers, the main precipitation type will be snow. One half to one inch of heavy, wet snow is possible. Snow will lead to reduced visibilities and slippery road conditions. Use caution during the Thursday morning commute.",
+  "A band of rain and snow mix Thursday morning. A system will move through Thursday morning bringing a band of rain and snow mix. Within heavier showers, the main precipitation type will be snow. One half to one inch of heavy, wet snow is possible. Snow will lead to reduced visibilities and slippery road conditions. Use caution during the Thursday morning commute.",
+  0,
+  62
+ ],
+ [
+  "WXJ73",
+  "This message is for the following counties in Iowa Cedar Clinton Louisa Muscatine and Scott and the following counties in Illinois Henry Mercer Rock Island and Whiteside. Snow expected with a wintry mix possible. Total snow accumulations of 1 to 2 inches. A brief period of freezing rain may result in a light glaze of ice mainly along and south of Interstate 80. The areas affected include portions of north central northwest and west central Illinois and east central and southeast Iowa. The hazardous weather conditions are expected from midnight tonight to 9 AM Thursday. The following impacts are expected. Plan on slippery road conditions. The hazardous conditions will impact the Thursday morning commute. Roads and especially bridges and overpasses will likely become slick and hazardous. Slow down and use caution while traveling.",
+  "This message is for the following counties in Iowa, Cedar, Clinton, Louisa, Muscatine and Scott, and the following counties in Illinois, Henry, Mercer, Rock Island and Whiteside. Snow expected with a wintry mix possible. Total snow accumulations of 1 to 2 inches. A brief period of freezing rain may result in a light glaze of ice mainly along and south of Interstate 80. The areas affected include portions of north central, northwest, and west central Illinois and east central and southeast Iowa. The hazardous weather conditions are expected from midnight tonight to 9 a.m. Thursday. The following impacts are expected. Plan on slippery road conditions. The hazardous conditions will impact the Thursday morning commute. Roads, and especially bridges and overpasses, will likely become slick and hazardous. Slow down and use caution while travelling.",
+  2,
+  133
+ ]
+]

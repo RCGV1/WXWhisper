@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.DS_Store
+.ruff_cache/
+models/*/weights.npz
+training/audio/
+training/extra/
+training/small/
+training/medium/
+training/*-cache/
+training/*-rebuilt.safetensors
+*.mp3
+*.onnx*
+benchmark/replay-*
