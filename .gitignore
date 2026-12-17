@@ -12,3 +12,4 @@ training/*-rebuilt.safetensors
 *.mp3
 *.onnx*
 benchmark/replay-*
+rust/target/

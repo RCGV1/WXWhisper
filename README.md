@@ -8,7 +8,9 @@
 
 **WXWhisper turns English NOAA Weather Radio audio into plain text on your Mac.** Feed it a recording or pipe in receiver audio. After setup, speech and location lookups stay on your machine. No API key, cloud transcription or internet connection is needed to run it.
 
-[Quick start](#quick-start) · [Comparison video](docs/comparison.mp4) · [Test results](#what-we-measured) · [Model card](MODEL_CARD.md) · [Training](training/README.md)
+The [Meshtastic SAME EAS Alerter](https://github.com/RCGV1/Meshtastic-SAME-EAS-Alerter) uses WXWhisper Small and Medium for offline transcription. SAME headers control alert delivery.
+
+[Quick start](#quick-start) · [Rust setup](rust/README.md) · [Comparison video](docs/comparison.mp4) · [Test results](#what-we-measured) · [Model card](MODEL_CARD.md) · [Training](training/README.md)
 
 > [!WARNING]
 > **Experimental transcripts can reverse the meaning of a warning.** Use an official alert source for decisions. Keep SAME decoding independent of transcription. This project is unaffiliated with NOAA and the National Weather Service.
@@ -50,6 +52,7 @@ The executable reads one recording through EOF and prints text on stdout. For a 
 
 | Environment variable | Default | Purpose |
 |---|---|---|
+| `SAME_ENGINE` | `python` | Choose Python/MLX or `rust` with Candle |
 | `SAME_MODEL` | `medium` | Select `small` or `medium` |
 | `SAME_RATE` | `48000` | PCM input rate in Hz |
 | `SAME_STATUS` | `1` | Use the specialist pass for ambiguous short messages |
@@ -59,6 +62,28 @@ The executable reads one recording through EOF and prints text on stdout. For a 
 | `SAME_PYTHON` | `./.venv/bin/python` | Interpreter override |
 
 Set `SAME_ADAPT=0 SAME_CORRECT=0` to compare against frozen Whisper.
+
+## Rust or Python?
+
+Rust support is on `main` after Beta 1. Both engines use the same weights. For Apple Silicon, follow the quick start above and build the Candle executable with a current stable Rust toolchain.
+
+```sh
+cargo build --release --locked --manifest-path rust/Cargo.toml --features metal
+SAME_ENGINE=rust ./transcribe < recording.pcm
+```
+
+**Five recorded broadcasts on an Apple M1 Ultra** · Total processing time in seconds, lower is better.
+
+| Model and launch mode | Python / MLX | Rust / Candle | Faster engine |
+|---|---:|---:|---|
+| Small, fresh process per clip | 9.98 | **5.84** | Rust 1.71× |
+| Small, resident worker | 6.48 | **4.08** | Rust 1.59× |
+| Medium, fresh process per clip | 14.32 | **11.94** | Rust 1.20× |
+| Medium, resident worker | **6.25** | 8.34 | MLX 1.33× |
+
+The transcripts matched exactly for each model across all five recordings and three synthetic clips. For the short synthetic set, warm MLX was faster with both sizes. MLX batches the five cancellation checks. Rust runs them in sequence.
+
+Use Rust Small for a resident receiver processing longer messages on this Mac. For resident Medium, start with MLX. Fresh-process times include one run per clip. Resident results sum the medians of three runs per clip. Other machines can differ. [Benchmark details](benchmark/README.md#rust-and-mlx-timing-protocol) · [CPU builds and alerter setup](rust/README.md)
 
 ## What we measured
 

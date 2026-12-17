@@ -104,23 +104,47 @@ def modulated(c):
     return high > 0.0001 and high > 1.25 * low
 
 
-def main():
-    os.environ.setdefault(
-        "SAME_MODELS", str(Path(__file__).resolve().parent / "models")
-    )
-    x = pcm(sys.stdin.buffer.read(), int(os.getenv("SAME_RATE", "48000")))
-    parts = [c for c in chunks(x) if modulated(c)]
-    if not parts:
-        return
-    strength = float(os.getenv("SAME_ADAPT", "0.6"))
-    model = load(os.environ["SAME_MODELS"], os.getenv("SAME_MODEL", "medium"), strength)
-    texts = [recognize(model, [c])[0] for c in parts]
-    if os.getenv("SAME_CORRECT", "1") != "0":
-        from local_names import correct
+def frames(stream, rate):
+    while header := stream.read(4):
+        size = int.from_bytes(header, "little")
+        if len(header) != 4 or size % 2 or size > rate * 2 * 301:
+            raise ValueError("invalid WX1 frame")
+        data = stream.read(size)
+        if len(data) != size:
+            raise ValueError("truncated WX1 frame")
+        yield data
 
-        path = Path(os.environ["SAME_MODELS"]) / "places.json.gz"
-        texts = [correct(t, path) for t in texts]
-    print(" ".join(" ".join(texts).split()))
+
+def main():
+    root = os.getenv("SAME_MODELS", str(Path(__file__).resolve().parent / "models"))
+    rate = int(os.getenv("SAME_RATE", "48000"))
+    if not 1000 <= rate <= 384000:
+        raise ValueError("invalid sample rate")
+    if sys.argv[1:] not in ([], ["--worker"]):
+        raise SystemExit("usage: transcribe [--worker]")
+    worker = len(sys.argv) > 1
+
+    def init():
+        return load(
+            root,
+            os.getenv("SAME_MODEL", "medium"),
+            float(os.getenv("SAME_ADAPT", "0.6")),
+        )
+
+    model = init() if worker else None
+    if worker:
+        print("WX1", flush=True)
+    for data in frames(sys.stdin.buffer, rate) if worker else [sys.stdin.buffer.read()]:
+        parts = [c for c in chunks(pcm(data, rate)) if modulated(c)]
+        if parts and model is None:
+            model = init()
+        texts = [recognize(model, [c])[0] for c in parts]
+        if texts and os.getenv("SAME_CORRECT", "1") != "0":
+            from local_names import correct
+
+            texts = [correct(t, Path(root) / "places.json.gz") for t in texts]
+        if worker or texts:
+            print(" ".join(" ".join(texts).split()), flush=True)
 
 
 if __name__ == "__main__":

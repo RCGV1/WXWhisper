@@ -1,5 +1,10 @@
 #!/bin/sh
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-export HF_HUB_OFFLINE=1
-exec "${SAME_PYTHON:-$here/.venv/bin/python}" -B "$here/wxwhisper.py"
+export SAME_MODELS="${SAME_MODELS:-$here/models}"
+case "${SAME_ENGINE:-python}" in
+  rust|wxwhisper) exec "${WXWHISPER_BIN:-$here/rust/target/release/wxwhisper}" "$@" ;;
+  python) export HF_HUB_OFFLINE=1
+          exec "${SAME_PYTHON:-$here/.venv/bin/python}" -B "$here/wxwhisper.py" "$@" ;;
+  *) echo 'Expected SAME_ENGINE=python or rust' >&2; exit 2 ;;
+esac

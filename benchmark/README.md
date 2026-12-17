@@ -35,3 +35,14 @@ The 128 rows include 80 holdout and challenge examples plus the 24 paired exampl
 The first four files come from [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:NOAA_Weather_Radio_audio). KZZ48 came from wxradio.org at 06:54 UTC on December 17, 2026 and shares the SPSLMK bulletin above. See storms.json for exact filenames, offsets and edited references. We used frozen Whisper to help locate and align excerpts with bulletin text. The references are not independent verbatim human transcriptions. Selection and alignment can bias scores.
 
 The files in results ending in -storms.json include full recording hashes and predictions. With matching local captures, run `../.venv/bin/python storm_test.py /path/to/captures` from benchmark to replace those results. Original broadcasts are excluded.
+
+## Rust and MLX timing protocol
+
+Run the commands in [Rust setup](../rust/README.md#checks). To summarize the stored run, use `python3 benchmark/speed_report.py < benchmark/results/m1-ultra.jsonl`. The file includes SHA-256 hashes of the stripped transcript strings for direct comparison.
+
+One Apple M1 Ultra running macOS 27.2.1 used Candle 0.11.1 with Metal and MLX on the same machine. Both engines used the same beta weights, default corrections, status check and 48 kHz signed 16-bit mono PCM. We resampled the 16 kHz evaluation waveform before timing. Audio preparation, downloads, compilation, WER scoring and real-time playback are excluded.
+
+* **Warm** uses one resident worker per model and engine. After silence and one synthetic warm-up, the client times from sending the frame through receiving the full response. We sum per-clip medians over three rounds.
+* **Fresh process** launches the executable once per clip, including startup, model loading and exit. The filesystem and Metal caches can be warm. These individual timings have more uncertainty.
+* Rust ran first for Small, Python first for Medium. Engines ran sequentially in groups. System load, cache state and run order can affect results. The comparison measures the complete implementations, including batching and audio processing. It cannot isolate language overhead.
+* Synthetic clips 0, 1 and 23 from paired/ cover a cancellation, an active warning and a forecast. The five recorded clips use the storm references above. WER uses one prediction per clip. The stored timing run does not cover the full synthetic development suite, physical Raspberry Pi devices, or live RF input.
