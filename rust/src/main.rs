@@ -1,4 +1,5 @@
 mod audio;
+mod live;
 mod metaphone;
 mod model;
 mod names;
@@ -74,11 +75,26 @@ fn main() -> Result<()> {
     let tokens = tokens();
     let mut corrector = names::Corrector::default();
     let correct = setting("SAME_CORRECT", "1") != "0";
+    let live = setting("SAME_LIVE", "0") == "1";
     let mut decode = |bytes: &[u8]| -> Result<String> {
         let x = audio::pcm(bytes, rate);
         let mut parts = vec![];
         for clip in audio::chunks(&x) {
-            let text = model.recognize(clip, &tokens)?;
+            let text = if live {
+                live::decode(
+                    clip,
+                    x.len() <= 192000,
+                    |v| model.recognize(v, &tokens),
+                    |v| model.frozen(v, &tokens),
+                )?
+            } else {
+                model.recognize(clip, &tokens)?
+            };
+            let text = if live && correct {
+                live::marine(&text)
+            } else {
+                text
+            };
             parts.push(if correct {
                 corrector.correct(&text, &root.join("places.json.gz"))?
             } else {
@@ -97,6 +113,18 @@ fn main() -> Result<()> {
             println!("{text}");
         }
         return Ok(());
+    }
+    // Trigger lazy Metal compilation before promising the receiver we are ready.
+    // Bypass the input silence gate. No warm-up hypothesis reaches the client.
+    if setting(
+        "SAME_PREWARM",
+        if live && dev.is_metal() { "1" } else { "0" },
+    ) == "1"
+    {
+        let _ = model.frozen(&[0f32; 16000], &tokens)?;
+        if strength != 0.0 {
+            let _ = model.recognize(&[0f32; 16000], &tokens)?;
+        }
     }
     let mut output = io::stdout().lock();
     writeln!(output, "WX1")?;

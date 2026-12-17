@@ -16,6 +16,23 @@ For CPU only, omit `--features metal`. Apple CPU builds can enable `--features a
 
 Run the executable directly from the project root with `SAME_MODEL=small rust/target/release/wxwhisper < recording.pcm`. Both launchers default to Medium. For a portable installation point `SAME_MODELS` at an absolute models directory. Each selected model needs config.json, weights.npz, weather.safetensors and status.safetensors. Keep places.json.gz alongside the size directories for location correction. For earlier models lacking the status adapter use `SAME_STATUS=0`.
 
+## Live forecast worker
+
+Set these options on a dedicated routine caption process. Use the standard settings for any separate alert transcription worker.
+
+```sh
+python3 fetch_weights.py medium
+SAME_ENGINE=rust SAME_MODEL=medium SAME_LIVE=1 SAME_STATUS=0 SAME_RATE=48000 ./transcribe --worker
+```
+
+The receiver controls timing. Send the first four seconds as one WX1 request and the full six seconds from the same starting point as the next. Treat the first result as provisional. Replace it with the final, then advance by six seconds. At 48 kHz these frames contain 384,000 and 576,000 bytes. The decoder never suppresses repeated messages across requests.
+
+* `SAME_LIVE=1` enables short-window processing in Rust. It adds a 250 ms silent prefix for requests up to 12 seconds. It checks for loops, short fragments and some unsupported numbers. Failed frames can be retried without the adapter or return blank. It may truncate an unconfirmed second wind report. Place and marine corrections use context, including [Harrison-Dever Crib](https://www.ndbc.noaa.gov/station_page.php?station=chii2) and the [Sheboygan to Pentwater forecast area](https://forecast.weather.gov/product.php?issuedby=LM&product=GLF&site=NWS).
+* `SAME_PREWARM` defaults to 1 for live Metal workers and 0 otherwise. It runs internal silence through the model before WX1 readiness. Allow up to a minute for startup on a cold Mac. Start the worker in parallel with the receiver and keep it alive. This moves the wait to startup. It does not eliminate compilation time.
+* `SAME_STATUS=0` disables the separate cancellation check for this routine worker only. Never route warnings based on draft or final text.
+
+For a local recording use `python3 benchmark/live_replay.py forecast.wav` from the project root. Add `--baseline` for the same worker with live mode disabled. This helper replays frames without waiting for wall-clock playback.
+
 ## Alerter integration
 
 Use the absolute path to WXWhisper’s transcribe script with the alerter’s `--transcribe` flag. The following local replay requires a receiver build supporting `--persistent`. Older builds can omit that option.

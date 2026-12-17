@@ -1,7 +1,7 @@
 ![WXWhisper — offline weather radio transcription](docs/banner.svg)
 
 <p align="center">
-  <a href="https://github.com/RCGV1/WXWhisper/releases/tag/v0.1.0-beta.1"><img alt="Beta release" src="https://img.shields.io/badge/release-0.1.0--beta.1-1b7264?style=for-the-badge"></a>
+  <a href="https://github.com/RCGV1/WXWhisper/releases/tag/v0.1.0-beta.2"><img alt="Beta release" src="https://img.shields.io/badge/release-0.1.0--beta.2-1b7264?style=for-the-badge"></a>
   <a href="LICENSE"><img alt="GPLv3" src="https://img.shields.io/badge/license-GPLv3-294452?style=for-the-badge"></a>
   <a href="https://github.com/sponsors/RCGV1"><img alt="Sponsor me on GitHub" src="https://img.shields.io/badge/%E2%99%A5%20Sponsor%20me-RCGV1-b92c70?style=for-the-badge"></a>
 </p>
@@ -10,7 +10,7 @@
 
 The [Meshtastic SAME EAS Alerter](https://github.com/RCGV1/Meshtastic-SAME-EAS-Alerter) uses WXWhisper Small and Medium for offline transcription. SAME headers control alert delivery.
 
-[Quick start](#quick-start) · [Rust setup](rust/README.md) · [Comparison video](docs/comparison.mp4) · [Test results](#what-we-measured) · [Model card](MODEL_CARD.md) · [Training](training/README.md)
+[Quick start](#quick-start) · [Live captions](#live-captions) · [Rust setup](rust/README.md) · [Comparison video](docs/comparison.mp4) · [Test results](#what-we-measured) · [Model card](MODEL_CARD.md) · [Training](training/README.md)
 
 > [!WARNING]
 > **Experimental transcripts can reverse the meaning of a warning.** Use an official alert source for decisions. Keep SAME decoding independent of transcription. This project is unaffiliated with NOAA and the National Weather Service.
@@ -19,7 +19,7 @@ The [Meshtastic SAME EAS Alerter](https://github.com/RCGV1/Meshtastic-SAME-EAS-A
 
 [![Play a 19-second comparison of first-pass and checked transcripts](docs/preview.png)](https://github.com/RCGV1/WXWhisper/blob/main/docs/comparison.mp4)
 
-**[▶ Watch the 19-second comparison](https://github.com/RCGV1/WXWhisper/blob/main/docs/comparison.mp4)** · [Download MP4](https://github.com/RCGV1/WXWhisper/releases/download/v0.1.0-beta.1/comparison.mp4) · [Download the interactive listening demo](https://github.com/RCGV1/WXWhisper/releases/download/v0.1.0-beta.1/demo.html)
+**[▶ Watch the 19-second comparison](https://github.com/RCGV1/WXWhisper/blob/main/docs/comparison.mp4)** · [Download MP4](https://github.com/RCGV1/WXWhisper/releases/download/v0.1.0-beta.2/comparison.mp4) · [Download the interactive listening demo](https://github.com/RCGV1/WXWhisper/releases/download/v0.1.0-beta.2/demo.html)
 
 Listen to two recovered cancellations and a hazard name the model still gets wrong. The demo uses synthetic audio and recorded Medium output. Open `docs/demo.html` locally to switch between all three clips. No installation needed.
 
@@ -63,9 +63,23 @@ The executable reads one recording through EOF and prints text on stdout. For a 
 
 Set `SAME_ADAPT=0 SAME_CORRECT=0` to compare against frozen Whisper.
 
+## Live captions
+
+**Beta 2 adds opt-in Rust captions for routine forecasts.** The Meshtastic receiver uses Medium with a provisional draft after four seconds and a replacement after six. It keeps alert handling separate. Model weights are unchanged.
+
+On 79 new six-second broadcast windows, Medium word error rate fell from **12.7% to 8.4%**. On the 18 windows reserved for the final check, it fell from **17.6% to 12.6%**. Those examples are part of the 79. [Test design, timings and known errors](benchmark/LIVE.md)
+
+After building Rust below and installing Medium, replay a local mono 16-bit PCM WAV with the same window sizes.
+
+```sh
+python3 benchmark/live_replay.py forecast.wav
+```
+
+The replay prints one JSON line per update. A draft and its final share a start time. Replace the draft instead of appending both. Captions can invent temperatures, wind speeds and locations. [Configure a resident worker](rust/README.md#live-forecast-worker)
+
 ## Rust or Python?
 
-Rust support is on `main` after Beta 1. Both engines use the same weights. For Apple Silicon, follow the quick start above and build the Candle executable with a current stable Rust toolchain.
+Rust includes the optional live mode. Both engines use the same weights. For Apple Silicon, follow the quick start above and build the Candle executable with a current stable Rust toolchain.
 
 ```sh
 cargo build --release --locked --manifest-path rust/Cargo.toml --features metal
@@ -81,9 +95,9 @@ SAME_ENGINE=rust ./transcribe < recording.pcm
 | Medium, fresh process per clip | 14.32 | **11.94** | Rust 1.20× |
 | Medium, resident worker | **6.25** | 8.34 | MLX 1.33× |
 
-The transcripts matched exactly for each model across all five recordings and three synthetic clips. For the short synthetic set, warm MLX was faster with both sizes. MLX batches the five cancellation checks. Rust runs them in sequence.
+With live mode off, the transcripts matched exactly for each model across all five recordings and three synthetic clips. For the short synthetic set, warm MLX was faster with both sizes. MLX batches the five cancellation checks. Rust runs them in sequence.
 
-Use Rust Small for a resident receiver processing longer messages on this Mac. For resident Medium, start with MLX. Fresh-process times include one run per clip. Resident results sum the medians of three runs per clip. Other machines can differ. [Benchmark details](benchmark/README.md#rust-and-mlx-timing-protocol) · [CPU builds and alerter setup](rust/README.md)
+Use Rust Small for a resident receiver processing longer messages on this Mac. For long recordings on resident Medium, start with MLX. The short live caption mode uses Rust. Fresh-process times include one run per clip. Resident results sum the medians of three runs per clip. Other machines can differ. [Benchmark details](benchmark/README.md#rust-and-mlx-timing-protocol) · [CPU builds and alerter setup](rust/README.md)
 
 ## What we measured
 

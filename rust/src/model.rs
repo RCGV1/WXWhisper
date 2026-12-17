@@ -273,6 +273,10 @@ impl Model {
         })
     }
 
+    // Reuse the resident weights without either weather projection.
+    pub fn frozen(&self, clip: &[f32], tokens: &[&[u8]]) -> Result<String> {
+        self.decode(clip, tokens, None)
+    }
     pub fn recognize(&self, clip: &[f32], tokens: &[&[u8]]) -> Result<String> {
         let first = self.decode(clip, tokens, self.adapter.as_ref())?;
         if let Some(status) = &self.status
